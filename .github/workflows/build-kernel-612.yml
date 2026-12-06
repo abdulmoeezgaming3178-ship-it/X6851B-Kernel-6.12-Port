@@ -49,7 +49,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             clang-19 lld-19 llvm-19 bc bison flex libssl-dev libelf-dev \
-            python3 pahole cpio lz4 erofs-utils git curl ca-certificates
+            libdw-dev zlib1g-dev pkg-config python3 pahole cpio lz4 \
+            erofs-utils git curl ca-certificates
 
       - name: Fetch AOSP GKI 6.12.38 source (pinned to stock KMI commit)
         run: |
