@@ -1,0 +1,19 @@
+{
+  "build": "phase1_stock612_v25",
+  "created_utc": "2026-12-06T07:54:13.023692+00:00",
+  "unchanged_partitions": {
+    "boot_a": "builds/phase1_stock612_v18/boot_612_v18_ksun.img",
+    "vendor_boot_a": "builds/phase1_stock612_v17/vendor_boot_612_v17.img",
+    "vendor_dlkm_a": "builds/phase1_stock612_v24/vendor_dlkm_612_v24.img"
+  },
+  "changes_vs_v24": [
+    "dtbo_a: add fragment@91 targeting /soc/scp@1c700000 to append Elliptic Ultrasound IPI 0x38 (send, mbox=2, size=10) and 0x39 (recv, mbox=2, size=10) after mbox=3 \u2014 matches untouched A15 scp_a.img binary pin table with zero shift to existing SCP pins and enables /dev/elliptic0..1 virtual ultrasound proximity sensor"
+  ],
+  "files": {
+    "dtbo_612_v25.img": {
+      "size": 8388608,
+      "fdt_bytes": 99924,
+      "sha256": "612ccc4674bd2195b149219a39354dc250736fe6c145565c707fd4a4cf0650cf"
+    }
+  }
+}

@@ -320,4 +320,21 @@ A full peripheral parity audit against `backups/live_a15_slot_a` verified that F
   - `/dev/aw8697_haptic`: `crw-rw-rw- system:system u:object_r:aac_richtap_dev_device:s0` — `RichTapVibratorService` (`RichtapCallback onCallback result:1`) running cleanly.
 - **Live DTBO Verification (`/sys/firmware/devicetree/base`):** `aw87xxx_pa@58/dev_index=0`, `aw87xxx_pa@59/dev_index=1` (both `[3-0058]` & `[3-0059]` logged `acf parse succeed`), `aw22xxx,imax=6`, `hw-recovery-key=0x11`, `hw-factory-key=0x00`.
 
+---
+
+## `v25` — 100% Hardware Parity (Elliptic Virtual Ultrasound Proximity) + Linux 6.12 Tuning — 2026-12-06
+
+### Exact Root Cause & Pure-DTBO Solution (`scripts/build_phase1_v25.py`)
+Binary disassembly of untouched A15 `scp_a.img` (`0x9bd70`–`0x9c318`), `stock_a15/scp.ko`, `stock_a16/scp.ko`, `stock_a15/elliptic-ultrasound.ko`, `stock_a16/elliptic-ultrasound.ko`, and `snd-soc-mtk-scp-ultra.ko` proved:
+1. `X6851B` has no optical IR proximity sensor — `Elliptic Proximity` (`/vendor/lib64/hw/sensors.elliptic.so` + `/dev/elliptic0..1`) *is* its call proximity sensor.
+2. Both `stock_a15/scp.ko` and `stock_a16/scp.ko` share the identical `mbox_setup_pin_table(mbox)` loop (`cmp pin.mbox, mbox; b.ne ...; b.hi break`), and untouched A15 `scp_a.img` placed its Elliptic pins (`0x2b`/`0x2c`, `mbox=2`, `size=0x0a`) **after `mbox=3`**, so both sides naturally map Elliptic at `(mbox=2, off=0, p_idx=0, size=10)` without shifting `IPI_IN_SCP_READY_1` (`off=24, p_idx=12, bit=0x1000`).
+3. `stock_a16/elliptic-ultrasound.ko` (already present in `vendor_dlkm_612_v24.img`) and `snd-soc-mtk-scp-ultra.ko` are 100% ABI-identical to A15 except using IPI IDs `0x38`/`0x39` instead of `0x2b`/`0x2c`.
+4. Added `fragment@91` (`target-path = "/soc/scp@1c700000"`) to **`dtbo_612_v25.img`** (`8,388,608 B`, SHA-256 `612ccc4674bd2195b149219a39354dc250736fe6c145565c707fd4a4cf0650cf`), appending `0x38 0x02 0x0a` (send) and `0x39 0x02 0x0a 0x00` (recv) after `mbox=3`. Verified with real `fdtoverlay` on both A15 `lk_dtb` and `dtb_v17`. `boot_a`, `vendor_boot_a`, and `vendor_dlkm_a` remained untouched.
+
+### Live Verification on `X6851B` (`v25`)
+- **Cold Boot (`20s`):** `scp_reset_counts = 100000` (0 SCP resets), `drm_a12_compat/parameters/elliptic_fixed = 0` (`init_module [elliptic_ultrasound]` returned `0` in `193 us`), `/dev/elliptic0` (`487,0`) & `/dev/elliptic1` (`487,1`) created `0644 system:system u:object_r:sensors_device:s0` (no major collision with `/dev/fm` `486,0`).
+- **Live Bidirectional AP ↔ A15 `scp_a` IPI Roundtrip:** `[ELUS] Opened device elliptic0` → `elliptic_data_io_write` → `[ELUS] elliptic_data_io_ipi_handler() enter` → `engine_version copied to local AP cache, size: 16` → **`/sys/elliptic/engine/version = 1000.89.4516.40201`**, `scp_reset_counts` remained `100000` (0 resets)!
+- **Linux 6.12 Tuning (`scripts/tune_612_x6851b.sh` → `/data/adb/service.d/99_x6851b_612_tune.sh`):** Verified live MGLRU `min_ttl_ms=1000`, `vm.swappiness=60`, `vm.vfs_cache_pressure=80`, `vm.watermark_scale_factor=50`, `net.core.default_qdisc=fq_codel`, and UFS/dm `read_ahead_kb=128`, `iostats=0`, `add_random=0`.
+
+
 

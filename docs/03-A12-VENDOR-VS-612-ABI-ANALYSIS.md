@@ -1,12 +1,12 @@
 # XOS 15 (Android 12 Vendor) ↔ Linux 6.12 ABI Compatibility Matrix (X6851B / MT6855)
 
-This document catalogs every verified kernel↔userspace and kernel↔firmware boundary between stock **XOS 15 (`X6851B-15.1.2.155`, Android 15 system + Android 12 / VNDK 31 vendor)** and **Linux 6.12.38 (`6.12.38-android16-5` / `android15-5`)**, along with the exact production solution deployed in **`v24`**.
+This document catalogs every verified kernel↔userspace and kernel↔firmware boundary between stock **XOS 15 (`X6851B-15.1.2.155`, Android 15 system + Android 12 / VNDK 31 vendor)** and **Linux 6.12.38 (`6.12.38-android16-5` / `android15-5`)**, along with the exact production solution deployed in **`v25`**.
 
 ---
 
-## 1. Final Verified Subsystem Compatibility Matrix (`v24`)
+## 1. Final Verified Subsystem Compatibility Matrix (`v25`)
 
-| Subsystem | XOS 15 (A12 Vendor / 5.10) | Stock A16 (6.12) | Status (`v24`) | Production Solution Implemented |
+| Subsystem | XOS 15 (A12 Vendor / 5.10) | Stock A16 (6.12) | Status (`v25`) | Production Solution Implemented |
 |---|---|---|---|---|
 | **Bootloader (`lk_a`)** | Patched A15 LK (`gzip` kernel only, v4 `vendor_boot`) | A16 LK (`lz4_legacy` kernel) | **VERIFIED PASS (`v2`–`v18`)** | Recompressed GKI 6.12 `Image` to `gzip` (plus KernelSU Next in `boot_612_v18_ksun.img`); pre-applied 5 missing-in-LK DTBO fragments into main `dtb`; preserved A15 underscore DTB aliases alongside A16 hyphenated props. Zero edits to `lk_a`. |
 | **MTK `log_store.ko`** | A15 `lk_a` writes `SRAM_HEADER_SIG = 0xabcd1234` | Expects `0x25011387`, sets `sram_header = NULL` | **VERIFIED PASS (`v4`–`v6`)** | Patched unguarded NULL dereferences in `init_module+0x20` and `logstore_reset+0x38` while keeping all 25 downstream symbol exports intact. |
@@ -25,7 +25,7 @@ This document catalogs every verified kernel↔userspace and kernel↔firmware b
 | **USB OTG Toggle (`OTG_CTL`)** | `vendor_file_contexts` labels `/sys/devices/platform/odm/odm:tran_battery/OTG_CTL` as `sysfs_OTG_CTL_file:s0` | A16 symlinks `odm:tran_battery -> ../charger`, leaving `/sys/devices/platform/charger/OTG_CTL` as `sysfs:s0` (`avc: denied`) | **VERIFIED PASS (`v24`)** | **`drm_a12_compat.ko` bridge #13:** Sets `0666 system:system` and relabels `/sys/devices/platform/charger/OTG_CTL` → `u:object_r:sysfs_OTG_CTL_file:s0` with zero sepolicy edits and zero AVCs. |
 | **RichTap HD Haptics (`/dev/aw8697_haptic`)** | `init.project.rc` runs `chmod 0666` / `chown system:system` early | `richtap_haptic_hv` probes after `init.project.rc`, leaving node `0600 root:root` | **VERIFIED PASS (`v24`)** | **`drm_a12_compat.ko` bridge #14:** Fixes `/dev/aw8697_haptic` to `0666 system:system` immediately on `richtap_haptic_hv` module load. |
 | **Stereo Smart PA (`aw87xxx`) & Boot Keypad** | A15 DTBO maps `aw87xxx_pa@58=0`, `@59=1`; `hw-recovery-key=0x11`, `hw-factory-key=0x00` | A16 DTBO swapped both pairs (`@58=1/@59=0`, recovery/factory swapped) | **VERIFIED PASS (`v24`)** | **`dtbo_612_v24.img`:** Restored exact A15 `dev_index` and keypad mappings; verified in live `/sys/firmware/devicetree/base` and both `aw87xxx` ACF profiles loaded cleanly. |
-| **Elliptic Ultrasound Proximity** | A15 `scp_a` uses IPI `43/44` | A16 `elliptic-ultrasound.ko` targets A16 `scp_a` IPI `56/57` | **KNOWN LIMITATION** | Intentionally omitted (and cleanup race neutralized in `drm_a12_compat.ko`) so untouched A15 `scp_a` maintains `0` resets (`scp_reset_counts = 100000`). |
+| **Elliptic Ultrasound Proximity** | A15 `scp_a.img` places `0x2b`/`0x2c` (`mbox=2`, `size=10`) **after `mbox=3`** (`off=0, p_idx=0` via `mbox_setup_pin_table` `b.hi` break) | A16 `elliptic-ultrasound.ko` uses IPI `0x38`/`0x39` (`size=10`, identical payload/ioctl ABI) | **VERIFIED PASS (`v25`)** | **`dtbo_612_v25.img` (`fragment@91` targeting `/soc/scp@1c700000`):** Appends `0x38 0x02 0x0a` / `0x39 0x02 0x0a 0x00` after `mbox=3`. Zero shift to existing SCP pins (`scp_reset_counts=100000`), `/dev/elliptic0..1` created cleanly, live bidirectional AP ↔ A15 `scp_a` roundtrip verified (`version 1000.89.4516.40201`). |
 
 ---
 
