@@ -1,0 +1,33 @@
+{
+  "build": "phase1_stock612_v21",
+  "created_utc": "2026-12-06T03:00:37.911167+00:00",
+  "unchanged_partitions": {
+    "boot_a": "builds/phase1_stock612_v18/boot_612_v18_ksun.img",
+    "vendor_boot_a": "builds/phase1_stock612_v17/vendor_boot_612_v17.img",
+    "dtbo_a": "builds/phase1_stock612_v18/dtbo_612_v18.img"
+  },
+  "changes_vs_v20": [
+    "mtk-vcodec-enc.ko: force unique_domain=0 so CAPTURE bitstream queue maps on VCP_IOMMU_VENC (0x1_0000_0000..0x1_FFFF_FFFF) required by stock A15 vcp_a",
+    "drm_a12_compat.ko: set /dev/camera-fdvt GID=1006 (AID_CAMERA)"
+  ],
+  "files": {
+    "drm_a12_compat.ko": {
+      "size": 71400,
+      "sha256": "118e23e39cf92b367259be1eefc8a6fff03000de08271efe80ceeafbe6d6bea4"
+    },
+    "mtk-vcodec-dec.ko": {
+      "size": 383720,
+      "sha256": "92c101d8d8b4f93096b4cc60eb290223bd9a586180696227b5047cb6164fa484"
+    },
+    "mtk-vcodec-enc.ko": {
+      "size": 359536,
+      "sha256": "cb14161ef0df4ddd9e4349e22112f7d61da98529fdf90de9e98fa835e2663107"
+    },
+    "vendor_dlkm_612_v21.img": {
+      "size": 26394624,
+      "max_bytes": 26669056,
+      "headroom_bytes": 274432,
+      "sha256": "5c3037f69d76b055d78218bab8161e88e9ae279ee3d8dcc5adf4a69223bc7b3f"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "build": "phase1_stock612_v18",
+  "created_utc": "2026-12-06T00:24:33.811104+00:00",
+  "changes_vs_v17": [
+    "boot_a: boot_612_v18_ksun.img patched with KernelSU-Next v3.4.2 (33355) aarch64_android16-6.12_kernelsu.ko + --allow-shell for instant root diagnostics (`adb shell su`)",
+    "dtbo_a: dtbo_612_v18.img sets lcd-backlight max-brightness=0xff (255) and max-hw-brightness=0xfff (4095) so A12 lights-service 0..255 maps 1:1 to 100% stock A15 peak OLED brightness (3197/4095)"
+  ],
+  "files": {
+    "boot_612_v18_ksun.img": {
+      "size": 67108864,
+      "sha256": "572ab4d30be0f486d1106a905fa1a0d2129708560df0f8d4284f14160e8b2cde"
+    },
+    "dtbo_612_v18.img": {
+      "size": 8388608,
+      "sha256": "062a9936049d8c887289210567d367076e459211317cb51ea07bbeef5ce97a80"
+    }
+  }
+}

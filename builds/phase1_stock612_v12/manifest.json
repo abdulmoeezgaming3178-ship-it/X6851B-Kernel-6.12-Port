@@ -1,0 +1,17 @@
+{
+  "build": "phase1_stock612_v12",
+  "created_utc": "2026-12-05T22:12:29.815571+00:00",
+  "changes_vs_v11": [
+    "ged.ko: 6-instruction binary patch changing GE_ALLOC_STRUCT_NUM from 22 (A16) to 18 (A12) in ged_dispatch and ged_ge_alloc so A12 gralloc.rogue.so / allocator@4.0 BridgeID(100) GE_ALLOC (76 B) succeeds"
+  ],
+  "files": {
+    "ged_a12ge18.ko": {
+      "size": 1481512,
+      "sha256": "7b8b489f3da026ddcd8fe10125360816b243cb3cd1b5c12fdb578036af77fc62"
+    },
+    "vendor_dlkm_612_v12.img": {
+      "size": 26517504,
+      "sha256": "7e5a58505cb75739273c3744cad493fe077968006329084f6cdbdf31c79c518d"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "build": "phase1_stock612_v17",
+  "created_utc": "2026-12-05T23:56:07.960966+00:00",
+  "changes_vs_v16": [
+    "DTB (vendor_boot_612_v17.img): renamed /soc/mtk-leds -> /soc/mtk_leds (matches A12 genfscon sysfs_leds -> fixes backlight sleep/wake & brightness slider!) and mt6375@34/mtk-gauge -> mtk_gauge (sysfs_batteryinfo)",
+    "DTBO (dtbo_612_v17.img): changed cam1_enable_sensor gc32e1front_mipi_raw -> gc32e1_mipi_raw (fixes camerahalserver MTK_SENSOR_INFO_WHITE_LEVEL crash loop!), moved single_100w_battery -> /battery & tc_chgtype -> /mt_charger (matches A12 genfscon sysfs_batteryinfo -> fixes real battery % / charging in health@2.1!), renamed tc_auto_test -> tran_auto_test (sysfs_tran_auto_test)",
+    "vendor_dlkm (vendor_dlkm_612_v17.img): updated drm_a12_compat.ko with kprobe A12->A16 hf_manager_ioctl ABI translator (fixes all hardware sensors!) + read-only CCCI modem boot_data telemetry"
+  ],
+  "files": {
+    "drm_a12_compat.ko": {
+      "size": 44856,
+      "sha256": "456619f6d32b73b35f7261add5ed4e8742cadeec0344d1eae8c8e183bd166527"
+    },
+    "vendor_boot_612_v17.img": {
+      "size": 28983296,
+      "sha256": "b4726be24d60d86a39e8be05f00fed61b5b9d967de8659e9ba712261ec784cd5"
+    },
+    "dtbo_612_v17.img": {
+      "size": 8388608,
+      "sha256": "52c1ef6fde9e23496b98ad06a0dcad836a49a459b0b742f44c68761fc52ec5d4"
+    },
+    "vendor_dlkm_612_v17.img": {
+      "size": 26537984,
+      "sha256": "c1dc0821e61bcf31d968603231a45040604a3f67c697ca82b11844f646e444e0"
+    }
+  }
+}

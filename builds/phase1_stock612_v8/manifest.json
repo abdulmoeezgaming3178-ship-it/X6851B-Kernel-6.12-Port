@@ -1,0 +1,28 @@
+{
+  "build": "phase1_stock612_v8",
+  "created_utc": "2026-12-05T21:18:07.090277+00:00",
+  "vendor_dlkm_resize_bytes": 26517504,
+  "changes_vs_v7": [
+    "Built A15-GPUEB-compatible mtk_gpufreq_wrapper.ko (36/36 exports, 50/50 imports, 5/5 KCFI, 0 UBSAN)",
+    "Ported & built PowerVR Volcanic 1.15@6133110 pvrsrvkm.ko for Linux 6.12.38 (260/260 imports, 5/5 GED/GPU_HAL KCFI, 0 UBSAN)",
+    "Ordered GPU module load chain cleanly in vendor_dlkm modules.load + regenerated modules.dep"
+  ],
+  "files": {
+    "boot_612_v1.img": {
+      "size": 67108864,
+      "sha256": "705b40a7514adf9574dfded2c77c8675f84b2cb7f71c67381bd391adeff71636"
+    },
+    "vendor_boot_612_v7.img": {
+      "size": 28983296,
+      "sha256": "03c436df1c15f031ebd0c205d331fa411b40da716a9118c25a6d3b3af49c30c5"
+    },
+    "dtbo_612_v2.img": {
+      "size": 8388608,
+      "sha256": "aec965cee6505d98c0ebb3f3080d9754808cf2ca59a2f2fb1ed350679237d28b"
+    },
+    "vendor_dlkm_612_v8.img": {
+      "size": 26517504,
+      "sha256": "f22448b48d458f23fc1f274b5afb6c9b1b24fba9e939456253da34da2786f288"
+    }
+  }
+}

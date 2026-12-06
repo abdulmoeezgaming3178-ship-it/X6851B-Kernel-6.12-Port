@@ -1,0 +1,29 @@
+{
+  "created_utc": "2026-12-05T17:21:23.125239+00:00",
+  "phase": "Phase 1 v1 \u2014 Stock A16 Linux 6.12.38 bring-up on XOS 15",
+  "kernel_version": "6.12.38-android16-5-gb575a0b6e647-ab14355190-4k",
+  "target_device": "Infinix Note 40 Pro+ 5G (X6851B / mt6855)",
+  "vendor_dlkm_resize_bytes": 26669056,
+  "files": [
+    {
+      "name": "boot_612_v1.img",
+      "size": 67108864,
+      "sha256": "705b40a7514adf9574dfded2c77c8675f84b2cb7f71c67381bd391adeff71636"
+    },
+    {
+      "name": "vendor_boot_612_v1.img",
+      "size": 28991488,
+      "sha256": "29c196942477913be63f2a1173a633f4ca534fd3b64a5da3e5eb9fac5e2dedb1"
+    },
+    {
+      "name": "dtbo_612_v1.img",
+      "size": 8388608,
+      "sha256": "0f21959b8f3f9cc02dc02a51f26b79483a568b4a0f9fa4aa6d3e55727b1824d5"
+    },
+    {
+      "name": "vendor_dlkm_612_v1.img",
+      "size": 26669056,
+      "sha256": "ee2da02734efb99278cddc8994fc6bb4080e3259a62712b3807fd23c3409a4bd"
+    }
+  ]
+}

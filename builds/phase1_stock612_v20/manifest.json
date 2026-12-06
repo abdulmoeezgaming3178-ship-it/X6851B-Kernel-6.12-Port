@@ -1,0 +1,34 @@
+{
+  "build": "phase1_stock612_v20",
+  "created_utc": "2026-12-06T02:32:48.615787+00:00",
+  "unchanged_partitions": {
+    "boot_a": "builds/phase1_stock612_v18/boot_612_v18_ksun.img",
+    "vendor_boot_a": "builds/phase1_stock612_v17/vendor_boot_612_v17.img",
+    "dtbo_a": "builds/phase1_stock612_v18/dtbo_612_v18.img"
+  },
+  "changes_vs_v19": [
+    "drm_a12_compat.ko: auto-fix /dev/mtk_mdp (0660 system:system) & /dev/camera-fdvt (0660 system:camera) permissions on boot for cold-boot Camera P2 MDP",
+    "mtk-vcodec-enc.ko: added __u32 flags[64] to struct ring_input_list (+0x100 B exact A15 venc_vsi match) & restore mtk_vcodec_vcp encoder bit on open",
+    "mtk-vcodec-dec.ko: restore mtk_vcodec_vcp decoder bit on open"
+  ],
+  "files": {
+    "drm_a12_compat.ko": {
+      "size": 71400,
+      "sha256": "6d604f637d6db26b9dc3306343c95bac824bba662b07dbceb79fbba404b79ce4"
+    },
+    "mtk-vcodec-dec.ko": {
+      "size": 383720,
+      "sha256": "92c101d8d8b4f93096b4cc60eb290223bd9a586180696227b5047cb6164fa484"
+    },
+    "mtk-vcodec-enc.ko": {
+      "size": 359992,
+      "sha256": "6cd562bc97ad61d90e1f65ad86d0f976db59a4ba75cb2b4059e7fd26add8164a"
+    },
+    "vendor_dlkm_612_v20.img": {
+      "size": 26394624,
+      "max_bytes": 26669056,
+      "headroom_bytes": 274432,
+      "sha256": "44bda4479d0baa413b1200a4b1829e87177fb779453c130662bb32c3d54a9c38"
+    }
+  }
+}

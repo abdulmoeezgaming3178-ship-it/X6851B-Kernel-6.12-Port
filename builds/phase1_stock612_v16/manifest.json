@@ -1,0 +1,18 @@
+{
+  "build": "phase1_stock612_v16",
+  "created_utc": "2026-12-05T23:21:33.284204+00:00",
+  "changes_vs_v15": [
+    "Fixed v15 tc_battery.ko bms_battery_monitor NULL chg_psy panic by promoting transsion_tranlog.ko + ALL 41 tc_*/mt6375*/tcpc*/pd_dbg*/tran_charge*/tran_wireless* modules in their EXACT stock relative order (verified 0 dependency violations; tc_bq27z561 and tc_charger_framework strictly precede tc_battery)",
+    "Preserved v15 drm_a12_compat.ko (utsname android16->android15 + DRM A12 compat) and ab14355190-signed rfkill.ko/libarc4.ko/zsmalloc.ko for Wi-Fi"
+  ],
+  "files": {
+    "drm_a12_compat.ko": {
+      "size": 35696,
+      "sha256": "1647874573b75d5cedb7a7831b7c64f658b9a3af228c0ce235df0e1d8ca351fb"
+    },
+    "vendor_dlkm_612_v16.img": {
+      "size": 26537984,
+      "sha256": "dc9e453181a764f1b597d687ea8e565ef99cb9c73e5f865c623699e5c2c547e4"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "build": "phase1_stock612_v10",
+  "created_utc": "2026-12-05T21:43:02.278756+00:00",
+  "changes_vs_v9": [
+    "pvrsrvkm.ko pvr_drm.c: added .fop_flags = FOP_UNSIGNED_OFFSET to pvr_drm_fops (mandatory in Linux 6.12 drm_open_helper)"
+  ],
+  "files": {
+    "vendor_dlkm_612_v10.img": {
+      "size": 26517504,
+      "sha256": "3c687f477473a4713ad1f677fceefba7f1243962ba4556967082d72a2f298845"
+    }
+  }
+}

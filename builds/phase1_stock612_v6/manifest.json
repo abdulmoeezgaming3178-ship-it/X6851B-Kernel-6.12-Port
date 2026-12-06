@@ -1,0 +1,27 @@
+{
+  "build": "phase1_stock612_v6",
+  "created_utc": "2026-12-05T19:50:32.164034+00:00",
+  "changes_vs_v5": [
+    "Replaced A16 Kinibi 700a mcDrvModule.ko (API v10.0) with Linux 6.12-compiled Kinibi 510a mcDrvModule.ko (API v9.0) matching on-device A15 tee_a and XOS 15 mcDriverDaemon",
+    "Updated vendor_boot/lib/modules/modules.dep for standalone mcDrvModule.ko",
+    "Added log_store.ko logstore_reset+0x0 patch (0xb5000062 -> 0xd503201f) to eliminate NULL deref during clean reboot"
+  ],
+  "files": {
+    "boot_612_v1.img": {
+      "size": 67108864,
+      "sha256": "705b40a7514adf9574dfded2c77c8675f84b2cb7f71c67381bd391adeff71636"
+    },
+    "vendor_boot_612_v6.img": {
+      "size": 28983296,
+      "sha256": "e9f15d784b6c96b4db2220acc21548e20aa67604792f48cad97f385984cb559a"
+    },
+    "dtbo_612_v2.img": {
+      "size": 8388608,
+      "sha256": "aec965cee6505d98c0ebb3f3080d9754808cf2ca59a2f2fb1ed350679237d28b"
+    },
+    "mcDrvModule.ko": {
+      "size": 309064,
+      "sha256": "2314eccbff1cd46c4fc31e500191b2ebd28b9268f22695ab8b6c59bff4f185b9"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "build": "phase1_stock612_v11",
+  "created_utc": "2026-12-05T22:01:04.007417+00:00",
+  "changes_vs_v10": [
+    "pvrsrvkm.ko pvr_bridge_k.c: only clear VM_MAYWRITE when !VM_WRITE (and VM_MAYREAD when !VM_READ), matching m25.1RTM6715691 and fixing Linux 6.12 mm/memory.c sanitize_fault_flags() VM_FAULT_SIGSEGV on first GPU PMR write"
+  ],
+  "files": {
+    "vendor_dlkm_612_v11.img": {
+      "size": 26517504,
+      "sha256": "dc329907322a9eff6945f1920f6ce4cd604f0ca3579f847afba1522ed6b72335"
+    }
+  }
+}

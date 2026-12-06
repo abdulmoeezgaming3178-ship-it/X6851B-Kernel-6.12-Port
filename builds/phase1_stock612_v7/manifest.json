@@ -1,0 +1,27 @@
+{
+  "build": "phase1_stock612_v7",
+  "created_utc": "2026-12-05T20:02:25.275498+00:00",
+  "changes_vs_v6": [
+    "Fixed mci/mcinq.h notification[MIN_NQ_ELEM] -> notification[MAX_NQ_ELEM] (eliminates UBSAN brk #0x5512 trap on notification #2)",
+    "Fixed fastcall.c smc_log_index lockless wrap (& (SMC_LOG_SIZE - 1))",
+    "Set UBSAN_SANITIZE := n for Kinibi 510 mcDrvModule.ko (0 brk #0x55xx traps)"
+  ],
+  "files": {
+    "boot_612_v1.img": {
+      "size": 67108864,
+      "sha256": "705b40a7514adf9574dfded2c77c8675f84b2cb7f71c67381bd391adeff71636"
+    },
+    "vendor_boot_612_v7.img": {
+      "size": 28983296,
+      "sha256": "03c436df1c15f031ebd0c205d331fa411b40da716a9118c25a6d3b3af49c30c5"
+    },
+    "dtbo_612_v2.img": {
+      "size": 8388608,
+      "sha256": "aec965cee6505d98c0ebb3f3080d9754808cf2ca59a2f2fb1ed350679237d28b"
+    },
+    "mcDrvModule.ko": {
+      "size": 308064,
+      "sha256": "9a847b114c80de9897825d5d57886863532eb5ef82c9cc76557b3ca50b55e159"
+    }
+  }
+}

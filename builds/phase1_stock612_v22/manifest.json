@@ -1,0 +1,34 @@
+{
+  "build": "phase1_stock612_v22",
+  "created_utc": "2026-12-06T05:26:40.251159+00:00",
+  "unchanged_partitions": {
+    "boot_a": "builds/phase1_stock612_v18/boot_612_v18_ksun.img",
+    "vendor_boot_a": "builds/phase1_stock612_v17/vendor_boot_612_v17.img",
+    "dtbo_a": "builds/phase1_stock612_v18/dtbo_612_v18.img"
+  },
+  "changes_vs_v21": [
+    "mtk-vcodec-enc.ko & mtk-vcodec-dec.ko: import shared extern vcu_func from stock mtk-vcodec-common.ko instead of private zeroed copy",
+    "mtk-vcodec-enc.ko & mtk-vcodec-dec.ko: align struct vcu_v4l2_callback_func (4 ptrs) and struct vcu_v4l2_func (14 ptrs, 0x70 B) to stock A16 (6.12) mtk-vcu.ko ABI with verified KCFI typeids",
+    "mtk-vcodec-enc.ko: run MT6855 hardware encoder on VCU (v3avpud + 2 GCE threads, mtk_vcodec_vcp=1) with unique_domain=1 (32-bit dom[1] < 4 GB) matching stock A15/A16 MT6855 architecture"
+  ],
+  "files": {
+    "drm_a12_compat.ko": {
+      "size": 71400,
+      "sha256": "118e23e39cf92b367259be1eefc8a6fff03000de08271efe80ceeafbe6d6bea4"
+    },
+    "mtk-vcodec-dec.ko": {
+      "size": 383800,
+      "sha256": "73fb508ca6a2cba94cbebe1fd8004c708dc40ab11df2f90374750bbd279c9fe0"
+    },
+    "mtk-vcodec-enc.ko": {
+      "size": 359088,
+      "sha256": "ebf577c1e3b3373f1f57cff921280e747b32ba3b122bdd6d63eca3063be889b5"
+    },
+    "vendor_dlkm_612_v22.img": {
+      "size": 26394624,
+      "max_bytes": 26669056,
+      "headroom_bytes": 274432,
+      "sha256": "ae5403cac9d95ae3b95bff2bf28df5a299f03eb2023faad6d38d65705c58e8ce"
+    }
+  }
+}

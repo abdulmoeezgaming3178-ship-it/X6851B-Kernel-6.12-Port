@@ -1,0 +1,40 @@
+UBSAN_SANITIZE := n
+MTK_HDRS_DIR ?= /root/gpu_src/mtk_gpu_hdrs
+obj-m += mtk-vcodec-enc.o
+
+mtk-vcodec-enc-y := \
+	venc/venc_common_if.o \
+	venc/venc_vcu_if.o \
+	venc/venc_vcp_if.o \
+	mtk_vcodec_enc_drv.o \
+	venc_drv_if.o \
+	mtk_vcodec_enc.o \
+	mtk_vcodec_enc_pm.o \
+	v1/mtk_vcodec_enc_pm_plat.o \
+	v1/vcodec_dvfs.o \
+	mtk_vcodec_intr.o \
+	mtk_vcodec_util.o
+
+ccflags-y += \
+	-DVCODEC_V1_IS_ENC=1 \
+	-DCONFIG_VIDEO_MEDIATEK_VCODEC=1 \
+	-DCONFIG_VIDEO_MEDIATEK_VCODEC_V1=1 \
+	-DCONFIG_VIDEO_MEDIATEK_VCU=1 \
+	-DCONFIG_MTK_TINYSYS_VCP_SUPPORT=1 \
+	-DCONFIG_INTERCONNECT_MTK_EXTENSION=1 \
+	-DCONFIG_MTK_SLBC=1 \
+	-DCONFIG_MTK_IOMMU=1 \
+	-I$(src)/compat_612 \
+	-I$(src) \
+	-I$(MTK_HDRS_DIR)/drivers/misc/mediatek/vcp/include \
+	-I$(MTK_HDRS_DIR)/drivers/misc/mediatek/vcp/rv \
+	-I$(MTK_HDRS_DIR)/drivers/media/platform/mtk-vcu \
+	-I$(MTK_HDRS_DIR)/drivers/misc/mediatek/mtk-interconnect \
+	-I$(MTK_HDRS_DIR)/drivers/misc/mediatek/slbc \
+	-I$(MTK_HDRS_DIR)/drivers/misc/mediatek/iommu \
+	-I$(MTK_HDRS_DIR)/drivers/misc/mediatek/smi \
+	-I$(MTK_HDRS_DIR)/drivers/misc/mediatek/include/mt-plat \
+	-I$(MTK_HDRS_DIR)/drivers/dma-buf/heaps \
+	-I$(MTK_HDRS_DIR)/include \
+	-include $(src)/compat_612/vcp_a15_compat.h \
+	-Wno-unused-variable -Wno-unused-function -Wno-format -Wno-missing-prototypes -Wno-missing-declarations -Wno-implicit-fallthrough

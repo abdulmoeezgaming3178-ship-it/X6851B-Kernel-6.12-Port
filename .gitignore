@@ -1,0 +1,45 @@
+# Private device backups, logs, crash dumps, and unpacked stock firmware (never commit)
+backups/
+logs/
+stock_a15/
+stock_a16/
+analysis/
+scratch/
+
+# Build images & temporary staging directories (flashable .img binaries are published in GitHub Releases)
+builds/*/*
+!builds/*/manifest.json
+!builds/*/MANIFEST.json
+!builds/*/build_manifest.json
+ci_out/
+
+# Compiled kernel modules & Kbuild artifacts (reproducible via GitHub Actions / WSL build)
+phase2/out/
+*.ko
+*.o
+*.a
+*.cmd
+*.mod
+*.mod.c
+*.order
+*.symvers
+!phase2/Module.symvers.stock612
+
+# Large binary images, archives, and firmware blobs
+*.img
+*.bin
+*.cpio
+*.dtb
+*.dtbo
+*.gz
+*.lz4
+*.zst
+*.zip
+*.tar
+*.tar.*
+
+# OS / Python caches
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

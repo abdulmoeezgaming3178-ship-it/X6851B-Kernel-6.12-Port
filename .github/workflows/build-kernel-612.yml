@@ -1,0 +1,165 @@
+name: Build Linux 6.12 OSS Modules (X6851B / MT6855)
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_gki_image:
+        description: "Also compile gzip-compressed GKI 6.12 Image.gz (for patched A15 lk_a)"
+        type: boolean
+        default: false
+      gki_commit:
+        description: "AOSP kernel/common commit matching stock XOS 16 GKI 6.12.38"
+        type: string
+        default: "b575a0b6e647"
+      moto_branch:
+        description: "Motorola MT6855 kernel_device_modules-6.12 header donor branch"
+        type: string
+        default: "android-16-release-w1vo36.88-36-7"
+  push:
+    paths:
+      - "phase2/sources/drm_a12_compat/**"
+      - "phase2/sources/mtk_vcodec_v1/**"
+      - "phase2/sources/gud_510/**"
+      - "phase2/gki_612_stock.config"
+      - "phase2/Module.symvers.stock612"
+      - "phase2/scripts/verify_module_abi.py"
+      - ".github/workflows/build-kernel-612.yml"
+
+jobs:
+  build-oss-modules:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+
+    env:
+      ARCH: arm64
+      LLVM: "1"
+      LLVM_IAS: "1"
+      CC: clang-19
+      LD: ld.lld-19
+      AR: llvm-ar-19
+      NM: llvm-nm-19
+      OBJCOPY: llvm-objcopy-19
+      OBJDUMP: llvm-objdump-19
+      READELF: llvm-readelf-19
+      STRIP: llvm-strip-19
+
+    steps:
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android || true
+          df -h
+
+      - name: Checkout X6851B 6.12 Port repository
+        uses: actions/checkout@v4
+
+      - name: Install Clang 19 / LLVM 19 and kernel build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            clang-19 lld-19 llvm-19 bc bison flex libssl-dev libelf-dev \
+            python3 pahole cpio lz4 erofs-utils git ca-certificates
+
+      - name: Fetch AOSP GKI 6.12.38 source (pinned to stock KMI commit)
+        run: |
+          GKI_COMMIT="${{ inputs.gki_commit || 'b575a0b6e647' }}"
+          mkdir -p "$RUNNER_TEMP/gki612"
+          cd "$RUNNER_TEMP/gki612"
+          git init
+          git remote add origin https://android.googlesource.com/kernel/common
+          git fetch --depth 1 origin "$GKI_COMMIT"
+          git checkout --detach FETCH_HEAD
+          cp "$GITHUB_WORKSPACE/phase2/gki_612_stock.config" .config
+          cp "$GITHUB_WORKSPACE/phase2/Module.symvers.stock612" Module.symvers
+          echo "KDIR=$RUNNER_TEMP/gki612" >> "$GITHUB_ENV"
+
+      - name: Fetch MT6855 6.12 vendor module headers (sparse checkout)
+        run: |
+          MOTO_BRANCH="${{ inputs.moto_branch || 'android-16-release-w1vo36.88-36-7' }}"
+          git clone --depth 1 --filter=blob:none --sparse \
+            --branch "$MOTO_BRANCH" \
+            https://github.com/MotorolaMobilityLLC/kernel-kernel_device_modules-6.12.git \
+            "$RUNNER_TEMP/mtk_hdrs"
+          git -C "$RUNNER_TEMP/mtk_hdrs" sparse-checkout set \
+            include \
+            drivers/misc/mediatek/vcp \
+            drivers/media/platform/mtk-vcu \
+            drivers/misc/mediatek/mtk-interconnect \
+            drivers/misc/mediatek/slbc \
+            drivers/misc/mediatek/iommu \
+            drivers/misc/mediatek/smi \
+            drivers/misc/mediatek/include \
+            drivers/misc/mediatek/aee \
+            drivers/misc/mediatek/pbm \
+            drivers/dma-buf/heaps \
+            drivers/gpu/mediatek
+          echo "MTK_HDRS_DIR=$RUNNER_TEMP/mtk_hdrs" >> "$GITHUB_ENV"
+
+      - name: Prepare GKI 6.12 tree for out-of-tree KMI module builds
+        run: |
+          cd "$KDIR"
+          make olddefconfig
+          make -j"$(nproc)" modules_prepare
+          # Ensure exact KMI vermagic and Module.symvers are preserved
+          cp "$GITHUB_WORKSPACE/phase2/Module.symvers.stock612" Module.symvers
+
+      - name: Optional — Build GKI 6.12 Image.gz (for patched A15 lk_a)
+        if: ${{ inputs.build_gki_image == true }}
+        run: |
+          cd "$KDIR"
+          make -j"$(nproc)" Image.gz
+          mkdir -p "$GITHUB_WORKSPACE/ci_out"
+          cp arch/arm64/boot/Image.gz "$GITHUB_WORKSPACE/ci_out/Image-6.12.38.gz"
+
+      - name: Build drm_a12_compat.ko (11 A12-vendor ↔ 6.12 runtime bridges)
+        run: |
+          mkdir -p "$RUNNER_TEMP/bld_drm" "$GITHUB_WORKSPACE/ci_out"
+          cp -a "$GITHUB_WORKSPACE/phase2/sources/drm_a12_compat/." "$RUNNER_TEMP/bld_drm/"
+          make -C "$KDIR" M="$RUNNER_TEMP/bld_drm" \
+            KBUILD_EXTRA_SYMBOLS="$KDIR/Module.symvers" \
+            KBUILD_MODPOST_WARN=1 -j"$(nproc)" modules
+          llvm-strip-19 --strip-debug -o "$GITHUB_WORKSPACE/ci_out/drm_a12_compat.ko" \
+            "$RUNNER_TEMP/bld_drm/drm_a12_compat.ko"
+
+      - name: Build mtk-vcodec-dec.ko & mtk-vcodec-enc.ko (MT6855 VDEC=VCP / VENC=VCU)
+        run: |
+          for kind in dec enc; do
+            BLD="$RUNNER_TEMP/bld_vcodec_${kind}"
+            mkdir -p "$BLD"
+            cp -a "$GITHUB_WORKSPACE/phase2/sources/mtk_vcodec_v1/." "$BLD/"
+            cp "$GITHUB_WORKSPACE/phase2/sources/mtk_vcodec_v1/Kbuild.${kind}" "$BLD/Kbuild"
+            rm -f "$BLD/Makefile"
+            make -C "$KDIR" M="$BLD" MTK_HDRS_DIR="$MTK_HDRS_DIR" \
+              KBUILD_EXTRA_SYMBOLS="$KDIR/Module.symvers" \
+              KBUILD_MODPOST_WARN=1 -j"$(nproc)" modules
+            llvm-strip-19 --strip-debug -o "$GITHUB_WORKSPACE/ci_out/mtk-vcodec-${kind}.ko" \
+              "$BLD/mtk-vcodec-${kind}.ko"
+          done
+
+      - name: Verify KMI ABI, symbol CRCs, UBSAN=0, and KCFI typeids
+        run: |
+          python3 "$GITHUB_WORKSPACE/phase2/scripts/verify_module_abi.py" \
+            "$GITHUB_WORKSPACE/ci_out/drm_a12_compat.ko" \
+            --symvers "$GITHUB_WORKSPACE/phase2/Module.symvers.stock612" \
+            --objdump llvm-objdump-19
+
+          python3 "$GITHUB_WORKSPACE/phase2/scripts/verify_module_abi.py" \
+            "$GITHUB_WORKSPACE/ci_out/mtk-vcodec-dec.ko" \
+            --symvers "$GITHUB_WORKSPACE/phase2/Module.symvers.stock612" \
+            --objdump llvm-objdump-19
+
+          python3 "$GITHUB_WORKSPACE/phase2/scripts/verify_module_abi.py" \
+            "$GITHUB_WORKSPACE/ci_out/mtk-vcodec-enc.ko" \
+            --symvers "$GITHUB_WORKSPACE/phase2/Module.symvers.stock612" \
+            --objdump llvm-objdump-19 \
+            --kcfi venc_encode_prepare=be31284e \
+            --kcfi venc_encode_unprepare=be31284e \
+            --kcfi mtk_vcodec_gce_timeout_dump=0ef81b7d
+
+          sha256sum "$GITHUB_WORKSPACE"/ci_out/* | tee "$GITHUB_WORKSPACE/ci_out/SHA256SUMS.txt"
+
+      - name: Upload verified 6.12 OSS kernel module artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: x6851b-linux-6.12-oss-modules
+          path: ci_out/
+          retention-days: 30

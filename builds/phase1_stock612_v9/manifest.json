@@ -1,0 +1,14 @@
+{
+  "build": "phase1_stock612_v9",
+  "created_utc": "2026-12-05T21:32:53.574978+00:00",
+  "changes_vs_v8": [
+    "pvrsrvkm.ko sysconfig.c: platform_get_resource(IORESOURCE_IRQ) -> platform_get_irq(0)",
+    "vendor_dlkm modules.load: excluded elliptic-ultrasound.ko (fixes preemption imbalance + /dev/char/500:0 cdev UAF panic)"
+  ],
+  "files": {
+    "vendor_dlkm_612_v9.img": {
+      "size": 26517504,
+      "sha256": "9c2e6ddf0ba8b430b5c403e52d191c3f7d51719a30eebf894ab339a70c21d650"
+    }
+  }
+}

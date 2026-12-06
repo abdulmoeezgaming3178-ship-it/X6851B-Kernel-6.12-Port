@@ -1,0 +1,2 @@
+UBSAN_SANITIZE := n
+obj-m := drm_a12_compat.o

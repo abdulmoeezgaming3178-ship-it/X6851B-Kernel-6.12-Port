@@ -1,0 +1,19 @@
+{
+  "build": "phase1_stock612_v15",
+  "created_utc": "2026-12-05T23:09:09.981132+00:00",
+  "changes_vs_v14": [
+    "drm_a12_compat.ko: rewrite \"-android16-\" -> \"-android15-\" in init_uts_ns.name.release in-place so Android 15 libvintf RuntimeInfo::gkiAndroidReleaseToLevel(15) returns Level::V (202404) instead of aborting system_server",
+    "vendor_dlkm: replace rfkill.ko, libarc4.ko, zsmalloc.ko with exact ab14355190-signed copies from stock_a16 system_dlkm, fixing -ENOKEY and unblocking cfg80211/mac80211/wlan_drv_gen4m_6855.ko (Wi-Fi)",
+    "vendor_dlkm: promote 15 battery/gauge/charger modules + rfkill/cfg80211/libarc4/mac80211 to top of modules.load so /sys/class/power_supply/battery is probed before health-hal-2-1 starts"
+  ],
+  "files": {
+    "drm_a12_compat.ko": {
+      "size": 35696,
+      "sha256": "1647874573b75d5cedb7a7831b7c64f658b9a3af228c0ce235df0e1d8ca351fb"
+    },
+    "vendor_dlkm_612_v15.img": {
+      "size": 26537984,
+      "sha256": "f379397a4d2f047274d5012ddb8ec0bb3846c6037ef8036f15187e032c130c3b"
+    }
+  }
+}

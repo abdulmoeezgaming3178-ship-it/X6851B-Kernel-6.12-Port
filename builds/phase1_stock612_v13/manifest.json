@@ -1,0 +1,17 @@
+{
+  "build": "phase1_stock612_v13",
+  "created_utc": "2026-12-05T22:33:41.628017+00:00",
+  "changes_vs_v12": [
+    "Added drm_a12_compat.ko at top of vendor_dlkm/lib/modules/modules.load: translates A12 hwcomposer 168B/60B DRM_IOCTL_MTK_LAYERING_RULE (0x45) <-> A16 384B/72B/360B, and attaches/handles SKIP_CONFIG (CRTC) + PLANE_PROP_PLANE_ALPHA & PLANE_PROP_ALPHA_CON (planes -> OVL alpha & pixel_blend_mode)"
+  ],
+  "files": {
+    "drm_a12_compat.ko": {
+      "size": 29120,
+      "sha256": "e3ad396d0b9e3b2873de2e672df4917b6f99005e97ebf0cc00045f7ef04d6cce"
+    },
+    "vendor_dlkm_612_v13.img": {
+      "size": 26529792,
+      "sha256": "0ca27496fd1ac7618af0c9d13f438c8c8224330637b6b83d0d87c4015ef0e92f"
+    }
+  }
+}

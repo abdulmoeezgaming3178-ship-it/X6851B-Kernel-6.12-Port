@@ -1,0 +1,35 @@
+{
+  "build": "phase1_stock612_v23",
+  "created_utc": "2026-12-06T05:37:52.005873+00:00",
+  "unchanged_partitions": {
+    "boot_a": "builds/phase1_stock612_v18/boot_612_v18_ksun.img",
+    "vendor_boot_a": "builds/phase1_stock612_v17/vendor_boot_612_v17.img",
+    "dtbo_a": "builds/phase1_stock612_v18/dtbo_612_v18.img"
+  },
+  "changes_vs_v22": [
+    "mtk-vcodec-enc.ko: refcounted venc_encode_prepare/unprepare (enc_prepare_mutex + enc_hw_refcnt) matching stock A16 (6.12) mtk-vcodec-enc.ko \u2014 eliminates Unbalanced enable for IRQ 449 warnings and VENC clock/LARB7 leaks",
+    "mtk-vcodec-enc.ko: guard mtk_vcodec_enc_suspend against active enc_hw_refcnt and lazily resolve dev->vcu_plat_dev on open",
+    "mtk-vcodec-enc.ko: skip mtk_dma_sync_sg_range for 0-byte EOS/flush capture buffers",
+    "mtk-vcodec-dec.ko: rebuilt against updated mtk_vcodec_drv.h"
+  ],
+  "files": {
+    "drm_a12_compat.ko": {
+      "size": 71400,
+      "sha256": "118e23e39cf92b367259be1eefc8a6fff03000de08271efe80ceeafbe6d6bea4"
+    },
+    "mtk-vcodec-dec.ko": {
+      "size": 383800,
+      "sha256": "85a495720c23c5a1515dfaeea76d5407b15c5f699598775c0fd005f1dafe70e7"
+    },
+    "mtk-vcodec-enc.ko": {
+      "size": 359816,
+      "sha256": "47414b3c73127103be391a0b2cb3e968912877142661dc2d36f1539fb721be02"
+    },
+    "vendor_dlkm_612_v23.img": {
+      "size": 26394624,
+      "max_bytes": 26669056,
+      "headroom_bytes": 274432,
+      "sha256": "35af457dd9b484f6b738298a5d14ac88279cbf64a02e4255c7f83ccfed474d76"
+    }
+  }
+}

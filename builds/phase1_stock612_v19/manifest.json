@@ -1,0 +1,34 @@
+{
+  "build": "phase1_stock612_v19",
+  "created_utc": "2026-12-06T01:40:02.400847+00:00",
+  "unchanged_partitions_from_v18": {
+    "boot_a": "builds/phase1_stock612_v18/boot_612_v18_ksun.img",
+    "vendor_boot_a": "builds/phase1_stock612_v17/vendor_boot_612_v17.img",
+    "dtbo_a": "builds/phase1_stock612_v18/dtbo_612_v18.img"
+  },
+  "changes_vs_v18": [
+    "drm_a12_compat.ko: event-driven module notifier + CCCI md_type_at_lk=14 fixer (5G/LTE SIM), VCU 88B->72B ioctl bridge, TNEK 1000B read compat (0% CPU), Camera cam_mem 88B<->104B ioctl bridge, Sensorhub timesync 56B->24B SCP WDT crash fix (0 SCP resets), Elliptic cleanup(0->2) + skip buggy spin_unlock (0% CPU)",
+    "mtk-vcodec-dec.ko & mtk-vcodec-enc.ko: 100% OSS Linux 6.12 port of A15 v1 VCP protocol + A12 C2Mtk V4L2 ABI + MMQOS/SLBC support (fixes hardware video decode & encode with untouched A15 vcp_a firmware)",
+    "modules.dep: updated mtk-vcodec-dec.ko and mtk-vcodec-enc.ko dependencies to include vcp.ko"
+  ],
+  "files": {
+    "drm_a12_compat.ko": {
+      "size": 69016,
+      "sha256": "176e7f6e7038a4649b4f186bd146cac18d4420de46f6e5352da1e4e80aafd7c7"
+    },
+    "mtk-vcodec-dec.ko": {
+      "size": 382592,
+      "sha256": "0ac848516c33198ec7692e56cf99fd9f0708d16889fb9a93e67f7ec4dcfd4bd3"
+    },
+    "mtk-vcodec-enc.ko": {
+      "size": 358888,
+      "sha256": "c2c4f37e06621f29da51904241a0822d1f3493a40875ad69ff2423441aba96f6"
+    },
+    "vendor_dlkm_612_v19.img": {
+      "size": 26394624,
+      "max_bytes": 26669056,
+      "headroom_bytes": 274432,
+      "sha256": "1263df55b1dbbc5b33b333f067aec3b72e79ab9178d0415c60966b56131283a4"
+    }
+  }
+}
