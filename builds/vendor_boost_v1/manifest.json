@@ -1,12 +1,12 @@
 {
   "module_id": "x6851b_vendor_boost",
-  "version": "v1.0",
+  "version": "v1.1",
   "target_device": "Infinix_X6851B (MT6855 / Dimensity 7020)",
   "target_kernel": "6.12.38-android16-5-Newbies-kernel (v26)",
-  "zip_name": "X6851B-612-Vendor-Boost-v1.0.zip",
-  "zip_size": 1641108,
-  "zip_sha256": "2de7801ef807765f118739eb335c3af5a8addee7daa3e42120bf252f704d04ab",
-  "overlay_count": 18,
+  "zip_name": "X6851B-612-Vendor-Boost-v1.1.zip",
+  "zip_size": 1878107,
+  "zip_sha256": "0781a8660620755c14483116ae2feafd41ceb09b7b999d117cfde3929be198db",
+  "overlay_count": 19,
   "overlays": [
     {
       "vendor_path": "/vendor/firmware/WIFI_RAM_CODE_soc2_2_1b_1.bin",
@@ -97,6 +97,11 @@
       "vendor_path": "/vendor/etc/media_codecs_c2.xml",
       "secontext": "u:object_r:vendor_configs_file:s0",
       "description": "XOS 16 H263/VP8(1x1)/AVC(160x128) Codec2 capability fixes (XML verified)"
+    },
+    {
+      "vendor_path": "/vendor/lib64/libgf_hal.so",
+      "secontext": "u:object_r:vendor_file:s0",
+      "description": "Fix Goodix FP calibration HBM sysfs path (/sys/kernel/tran_display/lcm_hbm_state)"
     }
   ],
   "files": [
@@ -117,8 +122,8 @@
     },
     {
       "path": "module.prop",
-      "size": 361,
-      "sha256": "9e0f730bbcba9ff3e7b01536c4cd696daeacf3a9c5e366c08da90b93933f0676"
+      "size": 393,
+      "sha256": "5a3d0acac971b8e982fac2d780f704deec10efde4adc521d09bc2bcaad201957"
     },
     {
       "path": "overlay/vendor/etc/audio_policy_configuration.xml",
@@ -211,14 +216,19 @@
       "sha256": "14d8a1b3c109e8d080a2235c4c23b139a97613071b1fbcd17b23f2a95404d5a0"
     },
     {
+      "path": "overlay/vendor/lib64/libgf_hal.so",
+      "size": 682552,
+      "sha256": "994d72c42067d762546b033188e04990bfc5c287200e3c2ef917f835744cf90a"
+    },
+    {
       "path": "post-fs-data.sh",
-      "size": 2906,
-      "sha256": "2a5b4ca56a5a1aa0af5d5a0162ee7e61391688ba5617ce001ff451b9cefe6cdb"
+      "size": 3270,
+      "sha256": "b8ce71dfef169d117428ad9cd2a602ccca9fc62c70123e1d3f0d955197096c51"
     },
     {
       "path": "service.sh",
-      "size": 3609,
-      "sha256": "2f9683aa1954aaec07ec5912cc5b866e2fede3057c1df5c1f2119daf44872693"
+      "size": 3885,
+      "sha256": "61e3a3f712d9e6ff04bf616fec7ce0c01882648f6b302e97671f45edbba0125f"
     },
     {
       "path": "system.prop",

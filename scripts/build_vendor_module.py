@@ -31,10 +31,11 @@ ROOT = Path(__file__).resolve().parent.parent
 EXTRACT = ROOT / "stock_a16" / "vendor_extract"
 XOS16_FW = EXTRACT / "xos16_fw"
 LIVE_ETC = EXTRACT / "live_etc"
+LIVE_LIB = EXTRACT / "live_lib"
 OUT_DIR = ROOT / "builds" / "vendor_boost_v1"
 MOD_ID = "x6851b_vendor_boost"
 STAGE = OUT_DIR / MOD_ID
-ZIP_PATH = OUT_DIR / "X6851B-612-Vendor-Boost-v1.0.zip"
+ZIP_PATH = OUT_DIR / "X6851B-612-Vendor-Boost-v1.1.zip"
 MANIFEST_PATH = OUT_DIR / "manifest.json"
 
 
@@ -245,6 +246,22 @@ def tune_media_codecs_c2_xml(src: Path) -> str:
     return txt
 
 
+def patch_libgf_hal_hbm(src: Path, dst: Path) -> None:
+    """Redirect A12 Goodix FP HAL HBM sysfs path to Linux 6.12 tran_display node in-place."""
+    raw = bytearray(src.read_bytes())
+    old_path = b"/sys/devices/platform/soc/14017000.dsi/lcm_hbm_state\x00"
+    new_path = b"/sys/kernel/tran_display/lcm_hbm_state\x00"
+    assert len(new_path) <= len(old_path)
+    padded_new = new_path + b"\x00" * (len(old_path) - len(new_path))
+    count = raw.count(old_path)
+    assert count == 1, f"Expected exactly 1 occurrence of old HBM path in libgf_hal.so, got {count}"
+    off = raw.index(old_path)
+    raw[off : off + len(old_path)] = padded_new
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_bytes(raw)
+    assert dst.stat().st_size == src.stat().st_size
+
+
 def build():
     if STAGE.exists():
         shutil.rmtree(STAGE)
@@ -320,14 +337,25 @@ def build():
         "XOS 16 H263/VP8(1x1)/AVC(160x128) Codec2 capability fixes (XML verified)",
     ))
 
+    # 4b. Goodix FOD Fingerprint Calibration HBM sysfs path fix (5.10 14017000.dsi -> 6.12 tran_display)
+    gf_src = LIVE_LIB / "libgf_hal.so"
+    assert gf_src.is_file(), f"Missing live libgf_hal.so: {gf_src}"
+    gf_dst = STAGE / "overlay" / "vendor" / "lib64" / "libgf_hal.so"
+    patch_libgf_hal_hbm(gf_src, gf_dst)
+    overlay_files.append((
+        "lib64/libgf_hal.so",
+        "u:object_r:vendor_file:s0",
+        "Fix Goodix FP calibration HBM sysfs path (/sys/kernel/tran_display/lcm_hbm_state)",
+    ))
+
     # 5. module.prop
     write_lf(STAGE / "module.prop", """\
 id=x6851b_vendor_boost
 name=X6851B 6.12 Vendor Boost
-version=v1.0
-versionCode=100
+version=v1.1
+versionCode=110
 author=Newbies-kernel
-description=Reversible /vendor improvements for X6851B on Linux 6.12: XOS 16 Wi-Fi/BT firmware (2026-01-30), Direct PowerVR EGL + XOS 16 SurfaceFlinger timing, ZRAM Multi-Comp (lz4+zstd), Thermal/FPS headroom, Audio/Media polish, and vendor logger cleanup.
+description=Reversible /vendor improvements for X6851B on Linux 6.12: XOS 16 Wi-Fi/BT firmware (2026-01-30), Direct PowerVR EGL + XOS 16 SurfaceFlinger timing, ZRAM Multi-Comp (lz4+zstd), Thermal/FPS headroom, Goodix FOD calibration HBM fix, Audio/Media polish, and vendor logger cleanup.
 """)
 
     # 6. system.prop (applied early by ksud resetprop before SurfaceFlinger/audioserver start)
@@ -371,6 +399,12 @@ if [ -f /sys/block/zram0/initstate ] && [ "$(cat /sys/block/zram0/initstate 2>/d
     if [ -w /sys/block/zram0/recomp_algorithm ]; then
         echo "algo=zstd priority=1" > /sys/block/zram0/recomp_algorithm 2>/dev/null
     fi
+fi
+
+# 1b. Grant system uid write access to Linux 6.12 tran_display HBM node for Goodix FP calibration
+if [ -e /sys/kernel/tran_display/lcm_hbm_state ]; then
+    chown system:system /sys/kernel/tran_display/lcm_hbm_state 2>/dev/null
+    chmod 0666 /sys/kernel/tran_display/lcm_hbm_state 2>/dev/null
 fi
 
 # 2. SELinux-preserving per-file bind mounts onto /vendor (works on KSU-Next v3.4.2 without metamodule)
@@ -432,6 +466,12 @@ for q in /sys/block/sd[a-c]/queue /sys/block/dm-*/queue; do
     [ -w "$q/add_random" ] && echo 0 > "$q/add_random" 2>/dev/null
     [ -w "$q/read_ahead_kb" ] && echo 128 > "$q/read_ahead_kb" 2>/dev/null
 done
+
+# Ensure Goodix FP HAL (uid=system) can control 6.12 tran_display HBM state
+if [ -e /sys/kernel/tran_display/lcm_hbm_state ]; then
+    chown system:system /sys/kernel/tran_display/lcm_hbm_state 2>/dev/null
+    chmod 0666 /sys/kernel/tran_display/lcm_hbm_state 2>/dev/null
+fi
 
 # 2. Cleanly stop always-on vendor/MTK background debug loggers (keeps aee crash reporter & logd intact)
 for svc in tranlog vendor.tranlogconfig connsyslogger emdlogger mobile_log_d netdiag; do
@@ -541,7 +581,7 @@ exit 1
 
     manifest = {
         "module_id": MOD_ID,
-        "version": "v1.0",
+        "version": "v1.1",
         "target_device": "Infinix_X6851B (MT6855 / Dimensity 7020)",
         "target_kernel": "6.12.38-android16-5-Newbies-kernel (v26)",
         "zip_name": ZIP_PATH.name,
