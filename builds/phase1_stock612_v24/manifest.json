@@ -1,0 +1,41 @@
+{
+  "build": "phase1_stock612_v24",
+  "created_utc": "2026-12-06T06:53:44.187517+00:00",
+  "unchanged_partitions": {
+    "boot_a": "builds/phase1_stock612_v18/boot_612_v18_ksun.img",
+    "vendor_boot_a": "builds/phase1_stock612_v17/vendor_boot_612_v17.img"
+  },
+  "changes_vs_v23": [
+    "dtbo_a: fix swapped aw87xxx_pa@58 (dev_index=0) and aw87xxx_pa@59 (dev_index=1) stereo speaker PA mapping",
+    "dtbo_a: restore A15 stock aw22xxx,imax = <0x06> on Active Halo LED controller",
+    "dtbo_a: fix swapped keypad mediatek,hw-recovery-key (0x11) and mediatek,hw-factory-key (0x00)",
+    "vendor_dlkm_a (drm_a12_compat.ko): persist 0666 system:system via kernfs setattr(ATTR_FORCE) and apply stock A12 SELinux labels via __vfs_setxattr_noperm for Active Halo (odm:tran_led_core/tran_led_cmd, tran_led_check, 0-006a/tran_led_cmd) and USB OTG (charger/OTG_CTL)",
+    "vendor_dlkm_a (drm_a12_compat.ko): fix late-probe /dev/aw8697_haptic permissions (0666 system:system) for RichTap HD haptics",
+    "vendor_dlkm_a (drm_a12_compat.ko): add multi-pass post-boot re-verification (+2s, +5s, +10s, +20s) to guard against ueventd coldboot/hotplug restorecon races"
+  ],
+  "files": {
+    "drm_a12_compat.ko": {
+      "size": 80144,
+      "sha256": "0e74d5e29f2a0f1ca225592857d267303a0eae870c45d847f9a0817288dcaf2b"
+    },
+    "mtk-vcodec-dec.ko": {
+      "size": 383800,
+      "sha256": "85a495720c23c5a1515dfaeea76d5407b15c5f699598775c0fd005f1dafe70e7"
+    },
+    "mtk-vcodec-enc.ko": {
+      "size": 359816,
+      "sha256": "47414b3c73127103be391a0b2cb3e968912877142661dc2d36f1539fb721be02"
+    },
+    "dtbo_612_v24.img": {
+      "size": 8388608,
+      "fdt_bytes": 99314,
+      "sha256": "f0ba7c33e05f0db2813ae53d08ee6020c0f9e6a300294ac8b95e778f4f371ba5"
+    },
+    "vendor_dlkm_612_v24.img": {
+      "size": 26398720,
+      "max_bytes": 26669056,
+      "headroom_bytes": 270336,
+      "sha256": "7505d9a04c4428e1229b1d6ba33553d0fe0d3456b0fc2cdb08594e4247904fa0"
+    }
+  }
+}

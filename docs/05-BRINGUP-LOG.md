@@ -291,3 +291,33 @@ When `v20`/`v21` forced `mtk_vcodec_vcp |= (1 << MTK_INST_ENCODER)` to run VENC 
 - **End-to-End HW Encode → HW Decode Playback Loopback:** Played back both the 1080p Camera recording and the `720x1280` `screenrecord` clip through hardware VDEC (`16000000.vdec` + VCP + MDP) with crisp rendering and 0 faults.
 - **All Peripherals Active:** Kernel `6.12.38-android15-5`, Baseband `MOLY.NR15.R3.MP.V211.P10` (`vodafone UK` 4G LTE), Wi-Fi 5GHz, Bluetooth, 120Hz AMOLED + full brightness, Touch, Fingerprint, NFC, Audio, Charging (`100%`), untouched `256 GB` encrypted `/data` (`129 GB` intact), `scp_reset_counts = 100000` (0 resets).
 
+---
+
+## `v24` — Full Peripheral Parity Release (Active Halo, OTG, RichTap Haptics, Smart PA, Keypad) — 2026-12-06
+
+### Peripheral Audit Findings (`v23` vs Stock A15)
+A full peripheral parity audit against `backups/live_a15_slot_a` verified that Front / 360° Flashlight (`flashlights_tran@64`) was already working on `v23` (cold-boot `camerahalserver` fixed in `v19`/`v20`), and uncovered 5 remaining peripheral discrepancies:
+1. **Active Halo Light (`aw22xxx_led@6a`):** A16 `tran_led_core.ko` relocated `/sys/led/led` to `/sys/devices/platform/odm/odm:tran_led_core`, which fell outside stock A12 `vendor_file_contexts` (`u:object_r:sysfs:s0` → `LedNote` `EACCES`). A16 DTBO also bumped `aw22xxx,imax` from `0x06` → `0x08`.
+2. **USB OTG Toggle (`OTG_CTL`):** A16 symlinked `odm:tran_battery -> ../charger`, leaving `/sys/devices/platform/charger/OTG_CTL` as `sysfs:s0` (`avc: denied` on `system_server`).
+3. **RichTap HD Haptics (`/dev/aw8697_haptic`):** `richtap_haptic_hv` probed after `init.project.rc`, leaving `/dev/aw8697_haptic` `0600 root:root`.
+4. **Stereo Smart PA (`aw87xxx_pa@58`/`@59`):** A16 DTBO swapped `dev_index` (`@58=1`, `@59=0` vs A15 `@58=0`, `@59=1`).
+5. **Boot Keypad (`kp@1c00e000`):** A16 DTBO swapped `mediatek,hw-recovery-key` (`0x00`) and `mediatek,hw-factory-key` (`0x11`).
+
+### Fixes Built (`scripts/build_phase1_v24.py`)
+- **`drm_a12_compat.ko` (`80,144 B`, 45/45 imports, 0 UBSAN traps, clean `__nocfi` wrappers):**
+  - Persists `0666 system:system` on kernfs nodes via `inode->i_op->setattr(ATTR_FORCE)` and applies exact stock A12 SELinux contexts via `__vfs_setxattr_noperm` (zero sepolicy edits) for Active Halo (`odm:tran_led_core/tran_led_cmd`, `tran_led_check`, `0-006a/tran_led_cmd` → `u:object_r:sysfs_tran_led_file:s0`) and USB OTG (`charger/OTG_CTL` → `u:object_r:sysfs_OTG_CTL_file:s0`).
+  - Fixes late-probe `/dev/aw8697_haptic` to `0666 system:system`.
+  - Runs 4-pass post-boot re-verification (`+2s/+5s/+10s/+20s`) to stay immune to `ueventd` coldboot/hotplug races.
+- **`dtbo_612_v24.img` (`8,388,608 B`, SHA-256 `f0ba7c33e05f0db2813ae53d08ee6020c0f9e6a300294ac8b95e778f4f371ba5`):** Restores A15 `aw87xxx_pa` `dev_index` (`@58=0`, `@59=1`), `aw22xxx,imax = <0x06>`, and keypad `hw-recovery-key = <0x11>` / `hw-factory-key = <0x00>`, while preserving `v18` full OLED brightness (`fdtoverlay` verified against A15 `lk_dtb` and `dtb_v17`).
+- **`vendor_dlkm_612_v24.img` (`26,398,720 B`, headroom `270,336 B`, SHA-256 `7505d9a04c4428e1229b1d6ba33553d0fe0d3456b0fc2cdb08594e4247904fa0`):** EROFS superblock + `extract.erofs -p` verified.
+
+### Live Cold-Boot Verification on `X6851B` (`v24`)
+- **Boot Time & Stability:** `BOOT_COMPLETED` in **24s**, `scp_reset_counts = 100000` (0 SCP resets), **0** `avc: denied` or `EACCES` on Halo/OTG/Haptics/Flashlight.
+- **Cold-Boot Permissions & Labels (Zero Manual `chcon`/`chmod`):**
+  - `drm_a12_compat` telemetry: `halo_cmd_fixed=1`, `halo_chk_fixed=1`, `halo_i2c_fixed=1`, `otg_perm_fixed=1`, `haptic_perm_fixed=1`, `sysfs_relabel_ops=4`.
+  - `odm:tran_led_core/tran_led_cmd` & `tran_led_check` & `0-006a/tran_led_cmd`: `-rw-rw-rw- system:system u:object_r:sysfs_tran_led_file:s0` — **`LedNote` pulsed Active Halo (`Light_scheme2_1.bin` → `Light_leds_off.bin`) natively at `t=14.1s` and `t=49.0s`!**
+  - `charger/OTG_CTL`: `-rw-rw-rw- system:system u:object_r:sysfs_OTG_CTL_file:s0` — `system_server` OTG toggle handled cleanly by `tc_otg` with 0 AVCs.
+  - `/dev/aw8697_haptic`: `crw-rw-rw- system:system u:object_r:aac_richtap_dev_device:s0` — `RichTapVibratorService` (`RichtapCallback onCallback result:1`) running cleanly.
+- **Live DTBO Verification (`/sys/firmware/devicetree/base`):** `aw87xxx_pa@58/dev_index=0`, `aw87xxx_pa@59/dev_index=1` (both `[3-0058]` & `[3-0059]` logged `acf parse succeed`), `aw22xxx,imax=6`, `hw-recovery-key=0x11`, `hw-factory-key=0x00`.
+
+
