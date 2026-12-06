@@ -32,16 +32,8 @@ jobs:
 
     env:
       ARCH: arm64
-      LLVM: "1"
+      LLVM: "-19"
       LLVM_IAS: "1"
-      CC: clang-19
-      LD: ld.lld-19
-      AR: llvm-ar-19
-      NM: llvm-nm-19
-      OBJCOPY: llvm-objcopy-19
-      OBJDUMP: llvm-objdump-19
-      READELF: llvm-readelf-19
-      STRIP: llvm-strip-19
 
     steps:
       - name: Free runner disk space
