@@ -336,5 +336,24 @@ Binary disassembly of untouched A15 `scp_a.img` (`0x9bd70`–`0x9c318`), `stock_
 - **Live Bidirectional AP ↔ A15 `scp_a` IPI Roundtrip:** `[ELUS] Opened device elliptic0` → `elliptic_data_io_write` → `[ELUS] elliptic_data_io_ipi_handler() enter` → `engine_version copied to local AP cache, size: 16` → **`/sys/elliptic/engine/version = 1000.89.4516.40201`**, `scp_reset_counts` remained `100000` (0 resets)!
 - **Linux 6.12 Tuning (`scripts/tune_612_x6851b.sh` → `/data/adb/service.d/99_x6851b_612_tune.sh`):** Verified live MGLRU `min_ttl_ms=1000`, `vm.swappiness=60`, `vm.vfs_cache_pressure=80`, `vm.watermark_scale_factor=50`, `net.core.default_qdisc=fq_codel`, and UFS/dm `read_ahead_kb=128`, `iostats=0`, `add_random=0`.
 
+---
+
+## `v26` — Nov 2026 GKI Security Patch (`r40`), `Newbies-kernel` Branding & OrangeFox R12.0-15 Recovery on Linux 6.12 — 2026-12-06
+
+### Engineering Analysis & Build (`scripts/build_phase1_v26.py`)
+1. **Security Patch Upgrade (`boot_612_v26_r40_newbies_ksun.img`):**
+   - Offline `__kcrctab` verification across all 579 `.ko` modules proved `KMI_GENERATION=6/7` (`6.12.58+`) changes `1,101` symbol CRCs including `module_layout`, making it ABI-incompatible with stock MediaTek `KMI_GENERATION=5` modules.
+   - Selected Google's official **`android16-6.12-2025-09_r40`** (`ab16966449`, `gefff946a1b66`, built **Wed Nov 18 12:14:59 UTC 2026**), which preserves `KMI_GENERATION=5` while backporting **13 months / 100+ Android Security Bulletin kernel CVE patches** (`ashmem`, `Bluetooth RFCOMM/L2CAP`, `KVM arm64`, `mm memcontrol`, `ipv4`, `ARM64 Errata 4118414 & 4193714`).
+   - Verified **3,590 / 3,590 unique vmlinux symbol CRCs** across all **578 active `.ko` modules + `kernelsu.ko`** (**0 missing, 0 mismatch**).
+   - Renamed kernel release cleanly in-place (zero offset shifts, `vermagic` intact) to **`6.12.38-android16-5-Newbies-kernel-2026-11-4k`** (rendered as **`6.12.38-android15-5-Newbies-kernel-2026-11-4k`** in Android 15 via `drm_a12_compat.ko`), bumped `boot.img` header `OS_PATCH_LEVEL` to `2026-11`, and patched with KernelSU-Next v3.4.2 (`--allow-shell`).
+2. **OrangeFox R12.0-15 Recovery on Linux 6.12 (`vendor_boot_612_v26_ofox.img`):**
+   - Ported OrangeFox R12.0-15 (multi-fragment v4 `vendor_boot`: `entry[0]` `PLATFORM` + `entry[1]` `RECOVERY`) onto Linux 6.12 by swapping all 230 old A15 `5.10` `.ko`s for our **231 Linux 6.12 modules** (`mediatek_drm_v1`, `nt37703a_..._x6851`, `focaltech_ft3683g`, `adaptive-ts`, `opsMediator`, Kinibi 510a `mcDrvModule`, `musb_hdrc`, UFS, keypad, patched `log_store`, plus `richtap_haptic_hv.ko` in `modules.load.recovery`), keeping `dtb_v17.dtb`, `v17` `first_stage_ramdisk/fstab.mt6855`, and `bootconfig` in `58.66 MiB` (`< 64 MiB`).
+   - **Recovery Touch & Haptics Fix:** Initial recovery boot revealed stock Transsion `adaptive-ts.ko` (`mtk_get_boot_mode`) and `richtap_haptic_hv.ko` (`init_module`) both test `(1 << bootmode) & 0x304` and abort when `bootmode == 2` (`RECOVERY_BOOT`, bit 2). Patched the single ARM64 instruction `mov w9, #0x304` (`52806089`) → `mov w9, #0x300` (`52806009`) at `0x5e80` (`adaptive-ts.ko`) and `0x2e5cc` (`richtap_haptic_hv.ko`) to enable full touchscreen + haptics in recovery while leaving normal boot (`0`) and off-mode charging (`8, 9`) untouched.
+
+### Live Verification on `X6851B` (`v26`)
+- **Android 15 Cold Boot (`29s`):** `uname -a` & `/proc/version` both report **`6.12.38-android15-5-Newbies-kernel-2026-11-4k #1 SMP PREEMPT Wed Nov 18 12:14:59 UTC 2026`**, `411` modules loaded (**0 CRC errors**), all `tr_*` + `vendor_dlkm` mounted, all HALs + Elliptic Proximity + Active Halo + OTG + haptics + 6.12 tuning verified live.
+- **OrangeFox R12.0-15 Live Recovery:** Booted **`6.12.38-android16-5-Newbies-kernel-2026-11-4k`**, `Atomic Commit succeed (drm graphics)`, backlight `132`, FocalTech `mtk-tpd` (`event3`, `Device ID: 0x56`, live touch events confirmed), AW86927 haptics (`event4`, `/sys/class/leds/vibrator_single/activate`, `/dev/aw8697_haptic`), **Kinibi TEE FBE `/data` decrypted via pattern (`/data/media/0` mounted)**, USB MTP (`MTP is enabled`), and ADB all working natively!
+
+
 
 

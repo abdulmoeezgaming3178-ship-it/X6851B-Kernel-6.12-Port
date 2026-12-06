@@ -1,0 +1,32 @@
+{
+  "build": "phase1_stock612_v26",
+  "created_utc": "2026-12-06T08:41:20.075593+00:00",
+  "kernel_release_raw": "6.12.38-android16-5-Newbies-kernel-2026-11-4k",
+  "kernel_release_android15": "6.12.38-android15-5-Newbies-kernel-2026-11-4k",
+  "gki_base": "android16-6.12-2025-09_r40 (ab16966449, gefff946a1b66, Wed Nov 18 12:14:59 UTC 2026)",
+  "boot_os_patch_level": "2026-11",
+  "recovery": "OrangeFox R12.0-15 (X6851B) ported to Linux 6.12",
+  "changes_vs_v25": [
+    "boot_612_v26_r40_newbies_ksun.img: upgraded GKI kernel from Oct 2025 b575a0b6e647 -> official Google GKI android16-6.12-2025-09_r40 (ab16966449 / Nov 18, 2026 ASB security patches, 100+ CVE fixes, 0 KMI CRC mismatches across all 579 active .ko modules + kernelsu.ko!), bumped boot.img os_patch_level to 2026-11, renamed kernel release to 6.12.38-android16-5-Newbies-kernel-2026-11-4k (displays as 6.12.38-android15-5-Newbies-kernel-2026-11-4k in Android 15)",
+    "vendor_boot_612_v26_ofox.img: integrated OrangeFox R12.0-15 recovery onto Linux 6.12 (231 6.12 modules incl. mediatek_drm_v1, nt37703a_..._x6851, focaltech_ft3683g touch, Kinibi 510a mcDrvModule TEE, musb_hdrc USB, UFS, richtap_haptic_hv vibration in recovery, proven v17 fstab.mt6855 + dtb_v17 + bootconfig)",
+    "dtbo_612_v25.img & vendor_dlkm_612_v24.img: unchanged from v25"
+  ],
+  "files": {
+    "boot_612_v26_r40_newbies_ksun.img": {
+      "size": 67108864,
+      "sha256": "8d728910da1c01e937295ffb4716de96da1e25c1e864bac64f1ca3a163932af5"
+    },
+    "vendor_boot_612_v26_ofox.img": {
+      "size": 61513728,
+      "sha256": "e69f3ec91eb5719da3c9d4e7c34a5a4a46b04c1b3327208b95786e2307d2f7e4"
+    },
+    "dtbo_612_v25.img": {
+      "size": 8388608,
+      "sha256": "612ccc4674bd2195b149219a39354dc250736fe6c145565c707fd4a4cf0650cf"
+    },
+    "vendor_dlkm_612_v24.img": {
+      "size": 26398720,
+      "sha256": "7505d9a04c4428e1229b1d6ba33553d0fe0d3456b0fc2cdb08594e4247904fa0"
+    }
+  }
+}
