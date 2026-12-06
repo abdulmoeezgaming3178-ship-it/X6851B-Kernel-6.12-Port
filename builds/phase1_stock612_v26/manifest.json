@@ -1,6 +1,6 @@
 {
   "build": "phase1_stock612_v26",
-  "created_utc": "2026-12-06T08:41:20.075593+00:00",
+  "created_utc": "2026-12-06T09:59:52.509634+00:00",
   "kernel_release_raw": "6.12.38-android16-5-Newbies-kernel-2026-11-4k",
   "kernel_release_android15": "6.12.38-android15-5-Newbies-kernel-2026-11-4k",
   "gki_base": "android16-6.12-2025-09_r40 (ab16966449, gefff946a1b66, Wed Nov 18 12:14:59 UTC 2026)",
@@ -14,7 +14,7 @@
   "files": {
     "boot_612_v26_r40_newbies_ksun.img": {
       "size": 67108864,
-      "sha256": "8d728910da1c01e937295ffb4716de96da1e25c1e864bac64f1ca3a163932af5"
+      "sha256": "407929db095dfcad1c9238a710fcb12ad66eea6af74cb30d263a803f969c9fa5"
     },
     "vendor_boot_612_v26_ofox.img": {
       "size": 61513728,

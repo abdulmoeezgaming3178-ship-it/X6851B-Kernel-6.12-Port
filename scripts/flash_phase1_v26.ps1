@@ -22,7 +22,7 @@ $ErrorActionPreference = 'Stop'
 $Base = Split-Path -Parent $PSScriptRoot
 
 $Images = @(
-    @{ Part = 'boot_a';        Path = Join-Path $Base 'builds\phase1_stock612_v26\boot_612_v26_r40_newbies_ksun.img'; Sha256 = '8d728910da1c01e937295ffb4716de96da1e25c1e864bac64f1ca3a163932af5' },
+    @{ Part = 'boot_a';        Path = Join-Path $Base 'builds\phase1_stock612_v26\boot_612_v26_r40_newbies_ksun.img'; Sha256 = '407929db095dfcad1c9238a710fcb12ad66eea6af74cb30d263a803f969c9fa5' },
     @{ Part = 'vendor_boot_a'; Path = Join-Path $Base 'builds\phase1_stock612_v26\vendor_boot_612_v26_ofox.img';      Sha256 = 'e69f3ec91eb5719da3c9d4e7c34a5a4a46b04c1b3327208b95786e2307d2f7e4' }
 )
 if ($AllFour) {
