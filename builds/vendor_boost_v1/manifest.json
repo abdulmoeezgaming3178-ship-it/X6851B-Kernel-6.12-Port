@@ -1,0 +1,229 @@
+{
+  "module_id": "x6851b_vendor_boost",
+  "version": "v1.0",
+  "target_device": "Infinix_X6851B (MT6855 / Dimensity 7020)",
+  "target_kernel": "6.12.38-android16-5-Newbies-kernel (v26)",
+  "zip_name": "X6851B-612-Vendor-Boost-v1.0.zip",
+  "zip_size": 1641108,
+  "zip_sha256": "2de7801ef807765f118739eb335c3af5a8addee7daa3e42120bf252f704d04ab",
+  "overlay_count": 18,
+  "overlays": [
+    {
+      "vendor_path": "/vendor/firmware/WIFI_RAM_CODE_soc2_2_1b_1.bin",
+      "secontext": "u:object_r:vendor_file:s0",
+      "description": "XOS 16 MT6631 Wi-Fi FW 2026-01-30 (1b)"
+    },
+    {
+      "vendor_path": "/vendor/firmware/WIFI_RAM_CODE_soc2_2_1c_1.bin",
+      "secontext": "u:object_r:vendor_file:s0",
+      "description": "XOS 16 MT6635 Wi-Fi FW 2026-01-30 (1c)"
+    },
+    {
+      "vendor_path": "/vendor/firmware/soc2_2_ram_bt_1b_1_hdr.bin",
+      "secontext": "u:object_r:vendor_file:s0",
+      "description": "XOS 16 MT6631 Bluetooth FW 2026-01-30 (1b)"
+    },
+    {
+      "vendor_path": "/vendor/firmware/soc2_2_ram_bt_1c_1_hdr.bin",
+      "secontext": "u:object_r:vendor_file:s0",
+      "description": "XOS 16 MT6635 Bluetooth FW 2026-01-30 (1c)"
+    },
+    {
+      "vendor_path": "/vendor/etc/dar_thermal_core/thermal_core_config.json",
+      "secontext": "u:object_r:vendor_configs_file:s0",
+      "description": "Game thermal headroom (40C->45C PCB threshold, softer frame_override & powerHal caps)"
+    },
+    {
+      "vendor_path": "/vendor/etc/thermal/thermal.conf",
+      "secontext": "u:object_r:vendor_configs_file:s0",
+      "description": "Tuned thermal.conf (+3..4C CPU/backlight headroom, hardware SKIN cutoffs untouched)"
+    },
+    {
+      "vendor_path": "/vendor/etc/thermal/thermal_policy_01.conf",
+      "secontext": "u:object_r:vendor_configs_file:s0",
+      "description": "Tuned thermal_policy_01.conf (+3..4C CPU/backlight headroom, hardware SKIN cutoffs untouched)"
+    },
+    {
+      "vendor_path": "/vendor/etc/thermal/thermal_policy_03.conf",
+      "secontext": "u:object_r:vendor_configs_file:s0",
+      "description": "Tuned thermal_policy_03.conf (+3..4C CPU/backlight headroom, hardware SKIN cutoffs untouched)"
+    },
+    {
+      "vendor_path": "/vendor/etc/thermal/thermal_policy_04.conf",
+      "secontext": "u:object_r:vendor_configs_file:s0",
+      "description": "Tuned thermal_policy_04.conf (+3..4C CPU/backlight headroom, hardware SKIN cutoffs untouched)"
+    },
+    {
+      "vendor_path": "/vendor/etc/thermal/thermal_policy_05.conf",
+      "secontext": "u:object_r:vendor_configs_file:s0",
+      "description": "Tuned thermal_policy_05.conf (+3..4C CPU/backlight headroom, hardware SKIN cutoffs untouched)"
+    },
+    {
+      "vendor_path": "/vendor/etc/thermal/thermal_policy_06.conf",
+      "secontext": "u:object_r:vendor_configs_file:s0",
+      "description": "Tuned thermal_policy_06.conf (+3..4C CPU/backlight headroom, hardware SKIN cutoffs untouched)"
+    },
+    {
+      "vendor_path": "/vendor/etc/thermal/thermal_policy_07.conf",
+      "secontext": "u:object_r:vendor_configs_file:s0",
+      "description": "Tuned thermal_policy_07.conf (+3..4C CPU/backlight headroom, hardware SKIN cutoffs untouched)"
+    },
+    {
+      "vendor_path": "/vendor/etc/thermal/thermal_policy_09.conf",
+      "secontext": "u:object_r:vendor_configs_file:s0",
+      "description": "Tuned thermal_policy_09.conf (+3..4C CPU/backlight headroom, hardware SKIN cutoffs untouched)"
+    },
+    {
+      "vendor_path": "/vendor/etc/thermal/thermal_policy_10.conf",
+      "secontext": "u:object_r:vendor_configs_file:s0",
+      "description": "Tuned thermal_policy_10.conf (+3..4C CPU/backlight headroom, hardware SKIN cutoffs untouched)"
+    },
+    {
+      "vendor_path": "/vendor/etc/thermal/thermal_policy_11.conf",
+      "secontext": "u:object_r:vendor_configs_file:s0",
+      "description": "Tuned thermal_policy_11.conf (+3..4C CPU/backlight headroom, hardware SKIN cutoffs untouched)"
+    },
+    {
+      "vendor_path": "/vendor/etc/thermal/thermal_policy_12.conf",
+      "secontext": "u:object_r:vendor_configs_file:s0",
+      "description": "Tuned thermal_policy_12.conf (+3..4C CPU/backlight headroom, hardware SKIN cutoffs untouched)"
+    },
+    {
+      "vendor_path": "/vendor/etc/audio_policy_configuration.xml",
+      "secontext": "u:object_r:vendor_configs_file:s0",
+      "description": "XOS 16 FM Tuner Out attachedDevice routing fix (XML verified)"
+    },
+    {
+      "vendor_path": "/vendor/etc/media_codecs_c2.xml",
+      "secontext": "u:object_r:vendor_configs_file:s0",
+      "description": "XOS 16 H263/VP8(1x1)/AVC(160x128) Codec2 capability fixes (XML verified)"
+    }
+  ],
+  "files": [
+    {
+      "path": "customize.sh",
+      "size": 659,
+      "sha256": "5bceb6c1bff08161b65d820e485f3fc1b670923f7c46e09bafe19488b7ab7049"
+    },
+    {
+      "path": "META-INF/com/google/android/update-binary",
+      "size": 272,
+      "sha256": "17faf00edc716923ec0c22d9212d3cad75ec48be882566ea5e070e61bc619700"
+    },
+    {
+      "path": "META-INF/com/google/android/updater-script",
+      "size": 8,
+      "sha256": "d2b8203193a083e43ad076fde01b9c7821e0aa521e1f8077b8628fb1cdb70c60"
+    },
+    {
+      "path": "module.prop",
+      "size": 361,
+      "sha256": "9e0f730bbcba9ff3e7b01536c4cd696daeacf3a9c5e366c08da90b93933f0676"
+    },
+    {
+      "path": "overlay/vendor/etc/audio_policy_configuration.xml",
+      "size": 21224,
+      "sha256": "5d5d100b2d85bc1a6ea29d399d8154fcc052019a0c9a8542faabc2e1a28b1e63"
+    },
+    {
+      "path": "overlay/vendor/etc/dar_thermal_core/thermal_core_config.json",
+      "size": 5314,
+      "sha256": "97dfab2681c2901f45185bf03be49ac0d617c9c99dd7136b1d26654464d790a2"
+    },
+    {
+      "path": "overlay/vendor/etc/media_codecs_c2.xml",
+      "size": 29495,
+      "sha256": "6a7fc091394c4171caf6c72e1a8a02a3a98568486cc0711e50a5beedcc549ea4"
+    },
+    {
+      "path": "overlay/vendor/etc/thermal/thermal.conf",
+      "size": 910,
+      "sha256": "3c3f64b6b6c06f83b5ec86e9642e86a0d1a174c0854c93c8e257096ae9350340"
+    },
+    {
+      "path": "overlay/vendor/etc/thermal/thermal_policy_01.conf",
+      "size": 823,
+      "sha256": "b365c94cba76a289a7dbb849b51e161167e7f1d07ea8c67f2ae2bae31c2cfcbf"
+    },
+    {
+      "path": "overlay/vendor/etc/thermal/thermal_policy_03.conf",
+      "size": 706,
+      "sha256": "121ed9b326348ee3272edc09feda92bb2b8eb7d0c36716d22367bde8767c0793"
+    },
+    {
+      "path": "overlay/vendor/etc/thermal/thermal_policy_04.conf",
+      "size": 889,
+      "sha256": "d87a49d23d36d1978aa975e24ae001e6269699b873be18daff8a956b835bad35"
+    },
+    {
+      "path": "overlay/vendor/etc/thermal/thermal_policy_05.conf",
+      "size": 866,
+      "sha256": "dfdcfb6b91c51991bc696548f127ddb64335777b0b886ae578166187f0cd2457"
+    },
+    {
+      "path": "overlay/vendor/etc/thermal/thermal_policy_06.conf",
+      "size": 867,
+      "sha256": "5c3a91287a592b603bab0ce824af7283928d4b8f59beaeb31cbc7a47b42aacf1"
+    },
+    {
+      "path": "overlay/vendor/etc/thermal/thermal_policy_07.conf",
+      "size": 867,
+      "sha256": "3e92b0e75626a6a648a783260c37dc4c268028473c3b064d77821bde05a18ad2"
+    },
+    {
+      "path": "overlay/vendor/etc/thermal/thermal_policy_09.conf",
+      "size": 844,
+      "sha256": "9e9c1bc94a2f3cd6234943d9b7dbd8502a6a30727f2f405b11abfb702fd3da34"
+    },
+    {
+      "path": "overlay/vendor/etc/thermal/thermal_policy_10.conf",
+      "size": 749,
+      "sha256": "58e768f2ab51ad4e048a71317578d0a0c2fd32c72021b0fa3f68719d6e73b7dd"
+    },
+    {
+      "path": "overlay/vendor/etc/thermal/thermal_policy_11.conf",
+      "size": 844,
+      "sha256": "cac3724ba1dc8e5fcffe0abac5ccea95460b40933e148034ea7038fb54b1d962"
+    },
+    {
+      "path": "overlay/vendor/etc/thermal/thermal_policy_12.conf",
+      "size": 845,
+      "sha256": "870237481b18eabd17b9c98e7db971898f5a1dc14dcf46edecaf4d1f59e879f5"
+    },
+    {
+      "path": "overlay/vendor/firmware/soc2_2_ram_bt_1b_1_hdr.bin",
+      "size": 693828,
+      "sha256": "6ea64c3ef49767cfd375c6dbfcf494b38b5d5e9dbce84af5f55e6a7d2923481e"
+    },
+    {
+      "path": "overlay/vendor/firmware/soc2_2_ram_bt_1c_1_hdr.bin",
+      "size": 695332,
+      "sha256": "b5771d42a6d4ff5a9f4f20b3f98a36626a6743cea25c1a727d4f5c9ee1f3316a"
+    },
+    {
+      "path": "overlay/vendor/firmware/WIFI_RAM_CODE_soc2_2_1b_1.bin",
+      "size": 764440,
+      "sha256": "9a8bf3e33fb20734e356251587c4adaa1d2505281de33abd1f3a1b888ce2d500"
+    },
+    {
+      "path": "overlay/vendor/firmware/WIFI_RAM_CODE_soc2_2_1c_1.bin",
+      "size": 752648,
+      "sha256": "14d8a1b3c109e8d080a2235c4c23b139a97613071b1fbcd17b23f2a95404d5a0"
+    },
+    {
+      "path": "post-fs-data.sh",
+      "size": 2906,
+      "sha256": "2a5b4ca56a5a1aa0af5d5a0162ee7e61391688ba5617ce001ff451b9cefe6cdb"
+    },
+    {
+      "path": "service.sh",
+      "size": 3609,
+      "sha256": "2f9683aa1954aaec07ec5912cc5b866e2fede3057c1df5c1f2119daf44872693"
+    },
+    {
+      "path": "system.prop",
+      "size": 818,
+      "sha256": "8b8acaea7c9f8812715fe1c54b740562182ff316a702cb0711afaf837f54a952"
+    }
+  ]
+}
