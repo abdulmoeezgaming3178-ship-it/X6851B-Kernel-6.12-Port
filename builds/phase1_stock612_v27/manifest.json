@@ -1,0 +1,29 @@
+{
+  "build": "phase1_stock612_v27",
+  "created_utc": "2026-12-07T16:26:48.410715+00:00",
+  "kernel_release_raw": "6.12.38-android16-5-Newbies-kernel-2026-11-4k",
+  "kernel_release_android15": "6.12.38-android15-5-Newbies-kernel-2026-11-4k",
+  "recovery": "OrangeFox R12.0-15 (X6851B) ported to Linux 6.12",
+  "changes_vs_v26": [
+    "vendor_boot_612_v27_ofox.img: stripped avb/avb=vbmeta_system/avb_keys from first_stage_ramdisk/fstab.mt6855 (and commented out vbmeta_system) so unsigned DSU/GSI/OEM-port images boot cleanly alongside Fenrir LK (device_state=locked, veritymode=enforcing) without dm-verity corruption or wiping /data; added erofs+ext4 mount pairs for all dynamic partitions (system, system_ext, vendor, product, vendor_dlkm, odm_dlkm, tr_* + tr_overlayfs) while preserving 112b0000.ufshci on /data and all v26 OrangeFox R12.0-15 + 6.12 modules",
+    "boot_612_v26_r40_newbies_ksun.img, dtbo_612_v25.img, vendor_dlkm_612_v24.img: unchanged from v26"
+  ],
+  "files": {
+    "vendor_boot_612_v27_ofox.img": {
+      "size": 61513728,
+      "sha256": "2b040425a6439545bac292aaef6a4fa38701c182e7d571f758bd98745296c61b"
+    },
+    "boot_612_v26_r40_newbies_ksun.img": {
+      "size": 67108864,
+      "sha256": "407929db095dfcad1c9238a710fcb12ad66eea6af74cb30d263a803f969c9fa5"
+    },
+    "dtbo_612_v25.img": {
+      "size": 8388608,
+      "sha256": "612ccc4674bd2195b149219a39354dc250736fe6c145565c707fd4a4cf0650cf"
+    },
+    "vendor_dlkm_612_v24.img": {
+      "size": 26398720,
+      "sha256": "7505d9a04c4428e1229b1d6ba33553d0fe0d3456b0fc2cdb08594e4247904fa0"
+    }
+  }
+}

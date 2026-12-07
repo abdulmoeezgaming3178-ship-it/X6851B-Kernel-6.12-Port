@@ -355,6 +355,26 @@ Binary disassembly of untouched A15 `scp_a.img` (`0x9bd70`–`0x9c318`), `stock_
 - **Android 15 Cold Boot:** `uname -a` & `/proc/version` both report **`6.12.38-android15-5-Newbies-kernel-2026-11-4k #1 SMP PREEMPT Wed Nov 18 12:14:59 UTC 2026`**, `416` modules loaded (**0 CRC errors, 0 `exports protected symbol` errors**), Wi-Fi 5GHz (`rfkill`, `cfg80211`, `libarc4`, `mac80211`, `wlan_drv_gen4m_6855`, `wlan0` 11ac 5500 MHz 390/433 Mbps IPv4+IPv6 `isUsable: true`), all `tr_*` + `vendor_dlkm` mounted, all HALs + Elliptic Proximity + Active Halo + OTG + haptics + 6.12 tuning verified live.
 - **OrangeFox R12.0-15 Live Recovery:** Booted **`6.12.38-android16-5-Newbies-kernel-2026-11-4k`**, `Atomic Commit succeed (drm graphics)`, backlight `132`, FocalTech `mtk-tpd` (`event3`, `Device ID: 0x56`, live touch events confirmed), AW86927 haptics (`event4`, `/sys/class/leds/vibrator_single/activate`, `/dev/aw8697_haptic`), **Kinibi TEE FBE `/data` decrypted via pattern (`/data/media/0` mounted)**, USB MTP (`MTP is enabled`), and ADB all working natively!
 
+---
+
+## `v27` — DSU / Unsigned GSI & Custom ROM Boot Fix alongside Fenrir LK — 2026-12-07
+
+### Exact Root Cause (`/sys/fs/pstore/console-ramoops-0` & 5.10 vs 6.12 Diff)
+- With Fenrir LK spoofing `androidboot.vbmeta.device_state=locked`, `androidboot.veritymode=enforcing`, and `androidboot.verifiedbootstate=green` while `vbmeta_a`/`vbmeta_system_a`/`vbmeta_vendor_a` remain stock (`flags=0x0`), `v26`'s `first_stage_ramdisk/fstab.mt6855` still carried `avb=vbmeta_system` on `system`/`system_ext`, `avb` on `vendor`/`product`, `avb=vbmeta` on `vbmeta_system`, and `avb_keys` on `tr_*`.
+- When booting an unsigned DSU (`AVB public key: [NONE]`), `first_stage_init` created `userdata_gsi`/`vendor_gsi`/`system_ext_gsi`/`system_gsi`/`product_gsi`, failed offline AVB footer lookup on `system_gsi`, fell back to stock XOS 15's built-in `system_a` dm-verity root hash (`restart_on_corruption`), immediately failed block `202671` (`FEC: recursion too deep`), and triggered `reboot: Restarting system with command 'dm-verity device corrupted'`.
+- By contrast, the working 5.10 OrangeFox `vendor_boot_a.img` stripped all `avb`/`avb_keys` flags from `first_stage_ramdisk/fstab.mt6855`, commented out `vbmeta_system`, and shipped both `erofs` and `ext4` mount lines.
+
+### Fix (`scripts/build_phase1_v27.py`)
+- Built **`vendor_boot_612_v27_ofox.img`** (`61,513,728 B`, SHA-256 `2b040425a6439545bac292aaef6a4fa38701c182e7d571f758bd98745296c61b`) from `v26` replacing ONLY `first_stage_ramdisk/fstab.mt6855`:
+  - Stripped all active `avb`/`avb_keys` entries and commented out `vbmeta_system`.
+  - Added both `erofs` and `ext4` mount lines for `system`, `system_ext`, `vendor`, `product`, `vendor_dlkm`, `odm_dlkm`, and `tr_mi`/`tr_theme`/`tr_region`/`tr_company`/`tr_carrier`/`tr_product`/`tr_preload`/`tr_overlayfs`.
+  - Preserved Linux 6.12's `sysfs_path=/sys/devices/platform/soc/112b0000.ufshci` on `/data`, dropped `formattable` from `/mnt/vendor/persist`, and kept `boot_a` (`v26`), `dtbo_a` (`v25`), `vendor_dlkm_a` (`v24`), OrangeFox R12.0-15, `vbmeta*`, Fenrir LK, and `/data` untouched.
+
+### Live Verification on `X6851B` (`v27`)
+- **Stock XOS 15 Normal Boot:** Flashed `vendor_boot_a` with exact cold-cache SHA-256 readback match (`2b040425...`); booted cleanly (`sys.boot_completed=1`, `SELinux=Enforcing`, Fenrir `green`/`locked`/`flash.locked=1`, zero `*-verity` DM devices, `/data` untouched).
+- **DSU Live Boot (`gsi_tool enable -s -d dsu`):** Booted cleanly on Linux `6.12.38-android15-5-Newbies-kernel-2026-11-4k` straight into an unsigned **Android 17 (API 37, `OnePlus/CPH2769/OP612DL1:17/CP2A.260605.016`)** DSU with `bootanim=stopped`, `surfaceflinger`/`system_server`/`com.android.launcher`/`setupwizard` running, `system_gsi`/`system_ext_gsi`/`vendor_gsi`/`product_gsi`/`userdata_gsi` + 6.12 `vendor_dlkm` mounted cleanly, and Fenrir `green`/`locked`/`1` preserved!
+
+
 
 
 
